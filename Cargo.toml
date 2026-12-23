@@ -1,0 +1,82 @@
+[package]
+name = "template_server"
+version = "0.0.0-local"
+edition = "2024"
+description = "Template for Rust web applications with self-upgrade support"
+license = "MIT"
+repository = "https://github.com/alshdavid-misc/template-rust-cli"
+readme = "README.md"
+keywords = ["cli", "template"]
+categories = ["command-line-utilities"]
+
+[[bin]]
+path = "./src/main.rs"
+name = "template-server"
+
+[profile.dev.package.ring]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+debug = false
+lto = true
+strip = "debuginfo"
+panic = 'unwind'
+incremental = false
+codegen-units = 1
+rpath = false
+
+[lints.rust]
+elided_lifetimes_in_paths = "allow"
+rust_2018_idioms = { priority = -1, level = "deny" }
+unsafe_code = "forbid"
+
+[lints.cargo]
+unused_dependencies = "deny"
+
+[lints.clippy]
+pedantic = { level = "deny", priority = -1 }
+cargo = { level = "deny", priority = -1 }
+uninlined_format_args = "allow"
+module_inception = "allow"
+enum_glob_use = "deny"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+implicit_clone = "deny"
+clone_on_ref_ptr = "deny"
+rest_pat_in_fully_bound_structs = "deny"
+multiple_crate_versions = "allow"
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive", "env"] }
+reqwest = { version = "0.13.5", default-features = false, features = [
+  "json",
+  "rustls",
+] }
+self_update = { version = "1.4.0", default-features = false, features = [
+  "github",
+  "reqwest",
+  "rustls",
+  "archive-tar",
+  "compression-tar-gz",
+  "checksums",
+] }
+semver = "1.0.28"
+serde = { version = "1.0.230", features = ["derive", "rc"] }
+serde_json = "1.0.157"
+tokio = { version = "1.55.0", features = ["full"] }
+tokio-util = { version = "0.7.20", features = ["rt"] }
+uhttp = { version = "0.37.0", features = [
+  "json",
+  "router",
+  "file_server",
+  "file_server_include_dir",
+  "file_server_transpile",
+] }
+uuid = { version = "1.29.3", features = ["v4"] }
+include_dir = "0.7.4"

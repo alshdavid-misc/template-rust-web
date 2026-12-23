@@ -1,0 +1,56 @@
+@import "./pages/home.page.scss";
+
+:root {
+  --bg: #ffffff;
+  --bg-deep: #f2f2f4;
+  --surface: #f7f7f8;
+  --border: #e3e3e6;
+  --hover: #ececef;
+  --selected: #e4e9f7;
+  --text: #1c1c1f;
+  --muted: #6e6e76;
+  --accent: #3a5bd9;
+  --danger: #c93636;
+  --status-running: #2f7fd8;
+  --status-completed: #2e9e5b;
+  --status-failed: #c93636;
+  --status-in-progress: #c99a06;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #18181b;
+    --bg-deep: #121214;
+    --surface: #1f1f23;
+    --border: #2e2e33;
+    --hover: #29292e;
+    --selected: #283252;
+    --text: #ececef;
+    --muted: #9a9aa3;
+    --accent: #6f8cf0;
+    --danger: #e06363;
+    --status-running: #5aa2f0;
+    --status-completed: #4cc27f;
+    --status-failed: #e06363;
+    --status-in-progress: #e2b203;
+  }
+}
+
+* {
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+  box-sizing: border-box;
+}
+
+*:active,
+*:focus {
+  outline: none;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+}

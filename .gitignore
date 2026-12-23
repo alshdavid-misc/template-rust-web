@@ -1,0 +1,8 @@
+/target
+config.yml
+node_modules
+prompts/
+plans/
+temp/
+*.tmp/
+tmp.*/
